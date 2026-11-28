@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css">
+<style>.pasos{display:flex;gap:8px;margin-bottom:10px}.pasos span{flex:1;text-align:center;padding:8px;border-radius:10px;background:var(--rosa-claro);color:var(--rosa-osc);font-weight:600;font-size:.9rem}.pasos span.on{background:var(--rosa-osc);color:#fff}.pg{display:none}.pg.on{display:block}</style></head><body>
+<div class="caja"><h2>Formulario de varias páginas</h2>
+<div class="pasos"><span id="s1" class="on">1 · Datos</span><span id="s2">2 · Académico</span><span id="s3">3 · Confirmar</span></div>
+<div class="pg on" id="p1"><label for="nombre">Nombre completo *</label><input id="nombre"><label for="cedula">Cédula *</label><input id="cedula" maxlength="13"><label for="correo">Correo *</label><input id="correo" type="email"></div>
+<div class="pg" id="p2"><label for="carrera">Carrera *</label><input id="carrera"><label for="semestre">Semestre</label><select id="semestre"><option>2026-1</option><option>2026-2</option></select><label for="comentario">Comentario</label><textarea id="comentario" rows="3"></textarea></div>
+<div class="pg" id="p3"><p>Revisa tus datos antes de guardar:</p><table id="res"></table></div>
+<p><button class="btn sec" id="a">Anterior</button> <button class="btn" id="s">Siguiente</button></p><div class="msg" id="m"></div></div>
+<script>
+const $=i=>document.getElementById(i);let paso=1;const campos=['nombre','cedula','correo','carrera','semestre','comentario'];
+function ir(n){paso=n;[1,2,3].forEach(i=>{$('p'+i).classList.toggle('on',i===n);$('s'+i).classList.toggle('on',i===n)});
+ $('a').style.visibility=n===1?'hidden':'visible';$('s').textContent=n===3?'Guardar en la base de datos':'Siguiente';$('m').textContent='';
+ if(n===3){$('res').innerHTML='';campos.forEach(c=>{const tr=document.createElement('tr');const th=document.createElement('th');th.textContent=c;const td=document.createElement('td');td.textContent=$(c).value;tr.append(th,td);$('res').appendChild(tr)})}}
+function ok(){const req=paso===1?['nombre','cedula','correo']:paso===2?['carrera']:[];
+ return req.every(c=>$(c).value.trim())||(($('m').textContent='Completa los campos obligatorios'),($('m').className='msg mal'),false)}
+$('a').onclick=()=>ir(paso-1);
+$('s').onclick=async()=>{if(!ok())return;if(paso<3)return ir(paso+1);
+ const b={};campos.forEach(c=>b[c]=$(c).value.trim());
+ const r=await fetch('/api/solicitudes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+ if(r.ok){campos.forEach(c=>$(c).value='');ir(1);$('m').textContent='✔ Información guardada en la base de datos';$('m').className='msg ok'}
+ else{$('m').textContent=(await r.json()).error;$('m').className='msg mal'}};
+ir(1);
+</script></body></html>

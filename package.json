@@ -1,0 +1,13 @@
+{
+  "name": "lab3-menu",
+  "version": "1.0.0",
+  "description": "Menú integrador - INF-5170 Laboratorio de Programación III",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.5" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0"
+  }
+}

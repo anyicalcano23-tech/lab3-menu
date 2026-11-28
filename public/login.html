@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iniciar sesión</title><link rel="stylesheet" href="/style.css">
+<style>body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#fbcfe8,#f472b6 60%,#be185d)}
+.l{background:#fff;border-radius:22px;padding:34px;width:min(380px,92vw);box-shadow:0 20px 50px #5007244d}
+.l h1{margin:0 0 4px;color:var(--rosa-osc);font-size:1.5rem}.l p{margin:0 0 10px;color:#831843}.l .btn{width:100%;margin-top:18px}</style></head>
+<body><form class="l" id="f"><h1>🌸 Laboratorio de Programación III</h1><p>INF-5170 · Ingresa para continuar</p>
+<label for="u">Usuario</label><input id="u" autocomplete="username" required>
+<label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required>
+<button class="btn">Entrar</button><div class="msg mal" id="e"></div></form>
+<script>
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({usuario:u.value,clave:p.value})});
+if(r.ok)location.href='/';else document.getElementById('e').textContent=(await r.json()).error;};
+</script></body></html>

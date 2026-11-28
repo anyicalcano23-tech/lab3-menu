@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menú de prácticas</title><link rel="stylesheet" href="/style.css">
+<style>
+body{display:flex;height:100vh;overflow:hidden}
+aside{width:290px;background:linear-gradient(180deg,#9d174d,#be185d 55%,#ec4899);color:#fff;display:flex;flex-direction:column;overflow-y:auto}
+aside h1{font-size:1.1rem;margin:0;padding:22px 18px 6px}aside small{padding:0 18px 14px;opacity:.85}
+.grupo>button{width:100%;text-align:left;background:none;border:0;color:#fff;padding:13px 18px;font-size:1rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between}
+.grupo>button:hover{background:#ffffff22}
+.sub{display:none;background:#00000026}.grupo.abierto .sub{display:block}
+.sub a{display:block;color:#fde7f3;padding:10px 18px 10px 40px;text-decoration:none;font-size:.92rem;cursor:pointer}
+.sub a:hover,.sub a.act{background:#ffffff30;color:#fff}
+.pie{margin-top:auto;padding:16px 18px;font-size:.85rem}.pie .btn{width:100%;margin-top:8px;background:#fff;color:var(--rosa-osc)}
+main{flex:1;display:flex;flex-direction:column}main header{padding:14px 22px;background:#fff;border-bottom:1px solid var(--borde);font-weight:700;color:var(--rosa-osc)}
+iframe{flex:1;border:0;width:100%;background:#fff}
+#burger{display:none}
+@media(max-width:760px){aside{position:fixed;inset:0 auto 0 0;transform:translateX(-100%);z-index:5;transition:.2s}aside.open{transform:none}#burger{display:inline-block;margin-right:10px}}
+</style></head>
+<body>
+<aside id="side"><h1>🌸 Prácticas · Prog. III</h1><small>INF-5170</small><nav id="nav"></nav>
+<div class="pie"><span id="quien"></span><button class="btn" id="out">Cerrar sesión</button></div></aside>
+<main><header><button class="btn sec" id="burger">☰</button><span id="titulo">Bienvenida</span></header><iframe id="fr" src="/m/inicio.html" title="Contenido"></iframe></main>
+<script>
+const $=id=>document.getElementById(id);
+fetch('/api/me').then(r=>r.json()).then(d=>$('quien').textContent='Sesión: '+d.usuario);
+fetch('/api/menu').then(r=>r.json()).then(menu=>{
+  menu.forEach((g,i)=>{
+    const d=document.createElement('div');d.className='grupo'+(i===0?' abierto':'');
+    const b=document.createElement('button');b.textContent=g.icono+' '+g.titulo;const f=document.createElement('span');f.textContent='▾';b.appendChild(f);
+    b.onclick=()=>d.classList.toggle('abierto');
+    const s=document.createElement('div');s.className='sub';
+    g.items.forEach(it=>{const a=document.createElement('a');a.textContent=it.t+(it.nueva?' ↗':'');
+      a.onclick=()=>{
+        if(it.nueva){window.open(it.url,'_blank','noopener');return;}
+        document.querySelectorAll('.sub a').forEach(x=>x.classList.remove('act'));a.classList.add('act');
+        $('fr').src=it.ruta||it.url;$('titulo').textContent=g.titulo+' › '+it.t;$('side').classList.remove('open');};
+      s.appendChild(a);});
+    d.append(b,s);$('nav').appendChild(d);
+  });
+});
+$('burger').onclick=()=>$('side').classList.toggle('open');
+$('out').onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.href='/login.html';};
+</script></body></html>

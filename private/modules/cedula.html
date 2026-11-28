@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="caja"><h2>Validador de cédula (módulo 10)</h2>
+<label for="c">Cédula dominicana (11 dígitos)</label><input id="c" maxlength="13" placeholder="001-0000000-0">
+<p><button class="btn" id="v">Validar</button></p><div class="msg" id="m"></div>
+<p style="font-size:.85rem">También disponible como servicio web: <code>GET /api/cedula/{número}</code></p></div>
+<script>
+document.getElementById('v').onclick=async()=>{const n=document.getElementById('c').value.replace(/\D/g,'');const m=document.getElementById('m');
+ if(n.length!==11){m.textContent='Debe tener 11 dígitos';m.className='msg mal';return}
+ const d=await (await fetch('/api/cedula/'+n)).json();m.textContent=d.mensaje;m.className='msg '+(d.valida?'ok':'mal')};
+</script></body></html>

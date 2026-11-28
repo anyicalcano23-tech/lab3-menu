@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css">
+<style>pre{background:#fdf2f8;border:1px solid var(--borde);border-radius:10px;padding:12px;overflow-x:auto;font-size:.85rem}</style></head><body>
+<div class="caja">
+  <h2>Conceptos del menú dinámico</h2>
+  <p>Este menú carga sus opciones desde una estructura de datos (JSON) que el servidor entrega mediante una API. Estos son los conceptos que intervienen y cómo se relacionan con el intercambio de datos entre aplicaciones.</p>
+  <table>
+    <tr><th>Concepto</th><th>¿Qué es?</th><th>Relación con el proyecto</th></tr>
+    <tr><td><b>API</b></td><td>Interfaz que permite que una aplicación pida datos o servicios a otra sin conocer su funcionamiento interno.</td><td>El navegador consulta rutas como <code>/api/menu</code> y <code>/api/registros</code> del servidor.</td></tr>
+    <tr><td><b>REST</b></td><td>Estilo de arquitectura para APIs web basado en HTTP: recursos con URL y verbos como GET, POST, PUT y DELETE. Fue propuesto por Roy Fielding en el año 2000.</td><td>El CRUD usa GET para consultar, POST para insertar, PUT para modificar y DELETE para borrar.</td></tr>
+    <tr><td><b>SOAP</b></td><td>Protocolo de servicios web que envía mensajes en XML con un formato estricto, descrito por un contrato llamado WSDL. Es más pesado que REST y se usa mucho en sistemas empresariales antiguos.</td><td>No se usa aquí, pero es la alternativa formal a REST para intercambiar datos entre sistemas.</td></tr>
+    <tr><td><b>JSON</b></td><td>Formato de texto ligero para representar datos con pares clave-valor, listas y objetos. Es el más usado en APIs web.</td><td>El menú se define en <code>menu.json</code> y la API responde en JSON.</td></tr>
+    <tr><td><b>XML</b></td><td>Lenguaje de marcas con etiquetas que describe datos de forma jerárquica y autodescriptiva. Es más verboso que JSON.</td><td>Podría usarse para definir el menú, y es el formato base de SOAP.</td></tr>
+    <tr><td><b>GraphQL</b></td><td>Lenguaje de consulta para APIs creado por Facebook y publicado en 2015. El cliente pide exactamente los campos que necesita en una sola petición.</td><td>Sería otra opción para cargar el menú, pidiendo solo los campos que se muestran.</td></tr>
+  </table>
+</div>
+
+<div class="caja">
+  <h2>Cómo funciona el menú dinámico</h2>
+  <ol>
+    <li>El navegador pide <code>GET /api/menu</code> (solo si hay sesión iniciada).</li>
+    <li>El servidor lee <code>data/menu.json</code> y lo devuelve en formato JSON.</li>
+    <li>El JavaScript recorre el JSON y dibuja cada grupo y sus opciones en el panel lateral.</li>
+  </ol>
+  <p>Estructura de un grupo del menú:</p>
+<pre>{
+  "titulo": "Investigaciones",
+  "icono": "📚",
+  "items": [
+    { "t": "XML", "url": "https://...", "nueva": true }
+  ]
+}</pre>
+  <p>Para agregar una opción nueva solo se edita el archivo JSON; no hace falta tocar el HTML.</p>
+</div>
+</body></html>

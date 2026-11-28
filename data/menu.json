@@ -1,0 +1,34 @@
+[
+  { "titulo": "Inicio", "icono": "🏠", "items": [
+    { "t": "Bienvenida", "ruta": "/m/inicio.html" }
+  ] },
+  { "titulo": "Menú dinámico", "icono": "🧭", "items": [
+    { "t": "Conceptos: API, REST, SOAP, JSON, XML, GraphQL", "ruta": "/m/conceptos.html" }
+  ] },
+  { "titulo": "HTML y CSS", "icono": "🎨", "items": [
+    { "t": "Página web personal", "url": "https://anyicalcano23-tech.github.io/pagina-personal/" },
+    { "t": "Biografía y horario", "url": "https://anyicalcano23-tech.github.io/biografia/" },
+    { "t": "102 etiquetas HTML", "url": "https://anyicalcano23-tech.github.io/Pagina-web-mostrando-102-etiquetas/" },
+    { "t": "Página de banco (CSS)", "url": "https://anyicalcano23-tech.github.io/BancoXX/" }
+  ] },
+  { "titulo": "Pruebas y rendimiento", "icono": "🧪", "items": [
+    { "t": "Playwright (repositorio)", "url": "https://github.com/anyicalcano23-tech/practica-playwright-uasd", "nueva": true },
+    { "t": "BDD con Gherkin (repositorio)", "url": "https://github.com/anyicalcano23-tech/Practica-BDD-Gherkin", "nueva": true },
+    { "t": "Performance con k6 (repositorio)", "url": "https://github.com/anyicalcano23-tech/practica-performance-k6", "nueva": true }
+  ] },
+  { "titulo": "Investigaciones", "icono": "📚", "items": [
+    { "t": "Opinión: Arquitectura Web", "url": "https://docs.google.com/document/d/1v1EJGBJmQVqjLA1dVJM_Qelx7NrbDklJpG-O0gM0hsk/edit?usp=sharing", "nueva": true },
+    { "t": "XML", "url": "https://docs.google.com/document/d/1abfz_aRaQiOATnMfOyrrMmZzAJBAlRlnR3Ad9E18EnA/edit?usp=sharing", "nueva": true },
+    { "t": "JSON", "url": "https://docs.google.com/document/d/1CzsRwLT8XgDDGFoLam4qtmzZTteS67zIQvymYPUMTy8/edit?usp=sharing", "nueva": true },
+    { "t": "AJAX", "url": "https://docs.google.com/document/d/1SZyWEViUvGm9xinK3TqWP34yyNoMgkUTNV9pwVhAFmE/edit?usp=sharing", "nueva": true },
+    { "t": "MVC", "url": "https://docs.google.com/document/d/1UNMgGIv8FwkgvzIASxTnNjl4CPKIJuIynS24N_fVNMc/edit?usp=sharing", "nueva": true },
+    { "t": "Spring Framework", "url": "https://docs.google.com/document/d/12qf3EZWNh8n6W--whPUhNAu9kaoWIRQs7kqDvQxP0WY/edit?usp=sharing", "nueva": true }
+  ] },
+  { "titulo": "Aplicaciones con BD", "icono": "🗄️", "items": [
+    { "t": "Formulario CRUD", "ruta": "/m/crud.html" },
+    { "t": "Formulario de varias páginas", "ruta": "/m/formulario.html" },
+    { "t": "Validador de cédula", "ruta": "/m/cedula.html" },
+    { "t": "Repositorio: formulario-bd", "url": "https://github.com/anyicalcano23-tech/formulario-bd", "nueva": true },
+    { "t": "Repositorio: validador-cedula", "url": "https://github.com/anyicalcano23-tech/validador-cedula", "nueva": true }
+  ] }
+]

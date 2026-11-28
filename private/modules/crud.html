@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"></head><body>
+<div class="caja"><h2>Formulario CRUD</h2>
+<input type="hidden" id="id">
+<div class="fila"><div><label for="n">Nombre *</label><input id="n"></div><div><label for="c">Correo</label><input id="c" type="email"></div><div><label for="t">Teléfono</label><input id="t"></div></div>
+<p><button class="btn" id="g">Guardar</button> <button class="btn sec" id="x">Limpiar</button></p><div class="msg" id="m"></div>
+<table><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<script>
+const $=i=>document.getElementById(i);let datos=[];
+const J=(u,m,b)=>fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+function msg(t,ok){$('m').textContent=t;$('m').className='msg '+(ok?'ok':'mal')}
+function limpiar(){$('id').value=$('n').value=$('c').value=$('t').value=''}
+async function cargar(){datos=await (await fetch('/api/registros')).json();const tb=$('tb');tb.innerHTML='';
+ datos.forEach(r=>{const tr=document.createElement('tr');
+  [r.id,r.nombre,r.correo,r.telefono].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});
+  const td=document.createElement('td');
+  const e=document.createElement('button');e.className='btn sec';e.textContent='Editar';e.onclick=()=>{$('id').value=r.id;$('n').value=r.nombre;$('c').value=r.correo;$('t').value=r.telefono};
+  const d=document.createElement('button');d.className='btn peli';d.textContent='Borrar';d.style.marginLeft='6px';d.onclick=async()=>{if(confirm('¿Borrar este registro?')){await J('/api/registros/'+r.id,'DELETE');msg('Registro borrado',true);cargar()}};
+  td.append(e,d);tr.appendChild(td);tb.appendChild(tr)})}
+$('g').onclick=async()=>{const b={nombre:$('n').value.trim(),correo:$('c').value.trim(),telefono:$('t').value.trim()};
+ const r=$('id').value?await J('/api/registros/'+$('id').value,'PUT',b):await J('/api/registros','POST',b);
+ if(r.ok){msg('Guardado correctamente',true);limpiar();cargar()}else msg((await r.json()).error,false)};
+$('x').onclick=limpiar;cargar();
+</script></body></html>
